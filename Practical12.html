@@ -1,0 +1,57 @@
+Create a student profile webpage demonstrating element, class, ID, attribute, andcombined selectors along with specificity, and inheritance.
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile - CSS Selectors, Specificity & Inheritance</title>
+  <style>
+    /* =================================================================
+       1. INHERITANCE & ELEMENT SELECTORS (Specificity: 0, 0, 1)
+       ================================================================= */
+    body {
+      /* Inherited properties: font-family, color, and line-height cascade down to children */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 2rem;
+    }
+
+    h2 {
+      color: #334155; /* Overridden below where higher specificity applies */
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 0.3rem;
+    }
+
+    p {
+      margin: 0.5rem 0;
+    }
+
+    /* =================================================================
+       2. CLASS SELECTORS (Specificity: 0, 1, 0)
+       ================================================================= */
+    .profile-card {
+      background-color: #ffffff;
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 2rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: #1e40af;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 0.4rem;
+    }
+
+    /* Specificity Battle Demo
