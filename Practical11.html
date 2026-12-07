@@ -1,0 +1,68 @@
+Create a webpage and style it using inline, internal, and external CSS, demonstratingselectors, colors, units, typography, and basic text styling.
+
+Program:
+/* External CSS (styles.css) */
+
+/* Element Selector & Base Typography */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px; /* Base pixel unit */
+  line-height: 1.6;
+  color: #1e293b; /* Hex color */
+  background-color: hsl(210, 40%, 98%); /* HSL color */
+  margin: 0;
+  padding: 2rem; /* Relative rem unit */
+}
+
+/* ID Selector */
+#main-header {
+  background-color: rgb(30, 64, 175); /* RGB color */
+  color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+#main-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Class Selector */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+  width: 90%; /* Percentage unit */
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Basic Text Styling */
+.lead-text {
+  font-size: 1.15em; /* Relative em unit */
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.styled-quote {
+  font-style: italic;
+  text-indent: 1.5rem;
+  word-spacing: 2px;
+  color: #475569;
+}
+
+.link-demo {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.link-demo:hover {
+  text-decoration: underline;
+}
