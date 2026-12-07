@@ -1,0 +1,169 @@
+A responsive college event webpage contains multiple images, CSS files, andmediaresources. Test the webpage on different browsers and screen sizes, identifycompatibility issues, and optimize its images, CSS, and media resources to improveloading performance.
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 - Optimized &amp; Cross-Browser Event Page</title>
+
+  <!-- Consolidated & Minified Single CSS File (Reduces HTTP Requests) -->
+  <link rel="stylesheet" href="styles.min.css">
+  <!-- Non-render-blocking Print Stylesheet -->
+  <link rel="stylesheet" href="print.css" media="print">
+
+  <style>
+    /* Critical Above-the-Fold CSS Inlined for Fast First Paint */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+      min-height: 100vh;  /* Fallback for older browsers */
+      min-height: 100dvh; /* Dynamic viewport height for mobile Safari/Chrome */
+    }
+
+    .hero {
+      background-color: #1e3a8a; /* Fallback solid color */
+      background-image: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    /* Cross-Browser Frosted Glass Badge (Safari -webkit- prefix + standard) */
+    .glass-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.2);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1000px;
+      margin: 2rem auto;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Responsive Media Elements */
+    img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <span class="glass-badge">December 18–20, 2026 &bull; Main Auditorium</span>
+    <h1>TechFest 2026: Annual Symposium</h1>
+    <p>Optimized for fast loading across Chrome, Firefox, Safari, and Edge</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Optimized Hero Image using <picture> (WebP with JPEG Fallback & Eager Priority) -->
+    <section class="card">
+      <h2>Event Highlight Banner</h2>
+      <picture>
+        <source srcset="techfest-banner.webp" type="image/webp">
+        <img 
+          src="techfest-banner.jpg" 
+          alt="Students showcasing robotics prototypes on the TechFest main stage" 
+          width="960" 
+          height="420" 
+          fetchpriority="high"
+        >
+      </picture>
+    </section>
+
+    <!-- 2. Lazy-Loaded Below-the-Fold Image Gallery -->
+    <section class="card">
+      <h2>Workshop &amp; Hackathon Gallery</h2>
+      <div class="gallery-grid">
+        <img 
+          src="hackathon-thumb.webp" 
+          alt="24-hour coding hackathon participants" 
+          width="450" 
+          height="280" 
+          loading="lazy" 
+          decoding="async"
+        >
+        <img 
+          src="robotics-thumb.webp" 
+          alt="Autonomous line-following robot arena" 
+          width="450" 
+          height="280" 
+          loading="lazy" 
+          decoding="async"
+        >
+      </div>
+    </section>
+
+    <!-- 3. Optimized Video & Audio with Multi-Format Fallbacks and preload="metadata" -->
+    <section class="card">
+      <h2>Official Teaser Video &amp; Theme Audio</h2>
+      <p>Media files use <code>preload="metadata"</code> so heavy streams load only when played.</p>
+
+      <video 
+        controls 
+        width="800" 
+        height="450" 
+        poster="video-poster.webp" 
+        preload="metadata"
+        playsinline
+      >
+        <source src="techfest-promo.webm" type="video/webm">
+        <source src="techfest-promo.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+
+      <div style="margin-top: 1.25rem;">
+        <label for="event-anthem"><strong>TechFest Welcome Anthem:</strong></label>
+        <audio id="event-anthem" controls preload="metadata">
+          <source src="techfest-anthem.ogg" type="audio/ogg">
+          <source src="techfest-anthem.mp3" type="audio/mpeg">
+          Your browser does not support HTML5 audio.
+        </audio>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
