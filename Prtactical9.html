@@ -1,0 +1,200 @@
+Create a college/student portal webpage with a well-organized navigationmenu, clearly structured content sections, buttons, forms, and feedback messages. ApplybasicUI/UX principles to ensure that the interface is intuitive, consistent, and easytonavigate.
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Academic Portal | UI/UX Dashboard</title>
+  <style>
+    /* Basic UI/UX Styling: Consistent Color Palette, Clear Hierarchy & Spacing */
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg-light: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Consistent Top Navigation */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1rem 2rem;
+    }
+
+    .header-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    nav a:hover, nav a:focus {
+      background-color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    /* Structured Layout & Visual Grouping */
+    main {
+      max-width: 1000px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    h2 {
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    /* Feedback Messages (Alerts & Status Banners) */
+    .alert {
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      border-left: 4px solid;
+    }
+
+    .alert-info {
+      background-color: var(--info-bg);
+      color: var(--info-text);
+      border-color: #0284c7;
+    }
+
+    .alert-success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: #16a34a;
+      display: none; /* Shown dynamically on form submit */
+    }
+
+    /* Consistent Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: #f1f5f9;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    /* Intuitive Form Layout */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .helper-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Well-Organized Navigation Menu -->
+  <header>
+    <div class="header-container">
+      <div>
+        <strong>Campus
