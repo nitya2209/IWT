@@ -1,0 +1,71 @@
+A college wants to collect student information through an online registrationportal. Create an HTML5 form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Online Registration Portal</title>
+</head>
+<body>
+
+  <header>
+    <h1>College Student Registration Portal</h1>
+    <p>Please fill in the form below to create your student account and register for courses.</p>
+  </header>
+
+  <hr>
+
+  <main>
+    <form action="/submit-registration" method="POST">
+
+      <!-- Personal & Account Credentials -->
+      <fieldset>
+        <legend><strong>Account & Personal Information</strong></legend>
+
+        <p>
+          <label for="fullname">Full Name:</label><br>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name">
+        </p>
+
+        <p>
+          <label for="rollno">Roll / Registration Number:</label><br>
+          <input type="text" id="rollno" name="rollno" placeholder="e.g., 26CSE1042">
+        </p>
+
+        <p>
+          <label for="password">Create Password:</label><br>
+          <input type="password" id="password" name="password" placeholder="Enter a strong password">
+        </p>
+
+        <p>
+          <label for="confirm-password">Confirm Password:</label><br>
+          <input type="password" id="confirm-password" name="confirm_password" placeholder="Re-enter password">
+        </p>
+
+        <!-- Radio Buttons: Single Choice -->
+        <p>
+          Gender:<br>
+          <input type="radio" id="male" name="gender" value="male">
+          <label for="male">Male</label>
+
+          <input type="radio" id="female" name="gender" value="female">
+          <label for="female">Female</label>
+
+          <input type="radio" id="other" name="gender" value="other">
+          <label for="other">Other</label>
+        </p>
+      </fieldset>
+
+      <br>
+
+      <!-- Academic Selection -->
+      <fieldset>
+        <legend><strong>Academic Details</strong></legend>
+
+        <!-- Dropdown List -->
+        <p>
+          <label for="department">Select Department / Branch:</label><br>
+          <select id="department" name="department">
+            <option value="">
