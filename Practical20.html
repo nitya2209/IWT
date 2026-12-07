@@ -1,0 +1,44 @@
+A college website has been developed using HTML5 and CSS3, but some elements areincorrectly aligned, links are not working, and the webpage contains HTMLandCSSerrors. Identify and correct the errors using Browser Developer Tools and validatethecorrected HTML and CSS code.
+
+Program:
+<!-- BUGGY VERSION: Contains HTML/CSS errors, broken links, and layout misalignment -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>City College Portal
+  <style>
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: middle; /* CSS Error: 'middle' is invalid; should be 'center' */
+      background-color: #1e3a8a
+      color: white; /* CSS Error: missing semicolon on previous line breaks both rules */
+      padding: 15px;
+    }
+    .card {
+      width: 300px;
+      padding: 25px;
+      border: 5px solid #cbd5e1;
+      /* Alignment issue: without box-sizing: border-box, total width becomes 360px and overflows */
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <h1>City College</h1>
+    <nav>
+      <!-- Broken Links: #admissons typo & wrong file path -->
+      <a href="#admissons">Admissions</a>
+      <a href="courses-page.htm">Courses</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="admissions" class="card">
+      <h2>Admissions 2026</h2>
+      <img src="campus.jpg"> <!-- HTML Validation Error: missing required 'alt' attribute -->
+      <p>Applications are open for B.Tech programs.
+    </section>
+  </main>
+</body>
+</html>
