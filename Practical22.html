@@ -1,0 +1,84 @@
+Deploy a tested and optimized static website on GitHub Pages. Create and configurethe repository, upload the required website files.
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 | Deployed on GitHub Pages</title>
+  <!-- Bootstrap 5.3 CSS CDN for responsive layout -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Custom Styling Enhancements */
+    :root {
+      --primary-color: #1e3a8a;
+      --accent-color: #2563eb;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      color: #ffffff;
+      padding: 4rem 1.5rem;
+      border-radius: 0.5rem;
+    }
+
+    .step-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #ffffff;
+      padding: 1.5rem;
+      height: 100%;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">TechFest 2026</a>
+      <span class="badge bg-success">GitHub Pages Deployed</span>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container my-4 flex-grow-1">
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center mb-5 shadow-sm">
+      <div class="container">
+        <span class="badge bg-light text-primary mb-3 px-3 py-2 fw-bold text-uppercase rounded-pill">Practical 22 Showcase</span>
+        <h1 class="display-5 fw-bold mb-3">Deploying a Static Website on GitHub Pages</h1>
+        <p class="lead text-white-50 mx-auto" style="max-width: 700px;">
+          This tested and optimized static webpage is structured with a root <code>index.html</code>, responsive CSS, and deployed live via GitHub Pages.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3-Step Deployment Guide Grid -->
+    <section class="row g-4 mb-5">
+      <div class="col-12 col-md-4">
+        <div class="step-card">
+          <div class="text-primary fw-bold mb-2">Step 01</div>
+          <h2 class="h5 fw-bold mb-2">Create Repository</h2>
+          <p class="text-muted small mb-0">
+            Create a new public repository on GitHub (e.g., <code>techfest-2026</code>) and place your website files in the root directory.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="step-card">
+          <div class="text-primary fw-bold mb-2">Step 02</div>
+          <h2 class="h5 fw-bold mb-2">Upload Website Files</h2>
+          <p class="text-muted small mb-0">
+            Upload your <code>index.html</code>, stylesheets, and optimized media assets via browser upload or push using Git commands.
+          </p>
