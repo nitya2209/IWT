@@ -1,0 +1,79 @@
+Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product & Service Cards - CSS Box Model</title>
+  <style>
+    /* Global Box-Sizing Reset:
+       Ensures padding and borders are included inside the specified width and height */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 2rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .cards-wrapper {
+      text-align: center;
+    }
+
+    /* Product / Service Card Demonstrating the CSS Box Model */
+    .service-card {
+      display: inline-block;
+      vertical-align: top;
+      text-align: left;
+
+      /* 1. Width & Height */
+      width: 300px;
+      min-height: 410px;
+
+      /* 2. Margin (Outer spacing separating cards) */
+      margin: 15px;
+
+      /* 3. Border (Frame around padding and content) */
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+
+      /* 4. Padding (Inner breathing room between border and content) */
+      padding: 20px;
+
+      /* 5. Background (Color & gradient styling) */
+      background-color: #ffffff;
+      background-image: linear-gradient(to bottom, #ffffff 70%, #f8fafc 100%);
+    }
+
+    /* Highlighted Featured Card */
+    .service-card.featured {
+      border: 3px solid #2563eb;
+      background-color: #eff6ff;
+      background-image: linear-gradient(to bottom, #eff6ff 0%, #ffffff 100%);
+    }
+
+    .card-banner {
+      width: 100%;
+      height: 110px;
+      background-color: #1e3a8a;
+      background-image: radial-gradient(circle at top right, #3b82f6, #1e3a8a);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      background-color: rgba(255,
