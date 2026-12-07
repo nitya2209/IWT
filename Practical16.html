@@ -1,0 +1,157 @@
+Develop any webpage with pseudo-classes and pseudo-elements. Use pseudo-elements ::before and ::after to insert decorative or functional content without
+modifying HTML
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Events & Workshops - CSS Pseudo-Classes & Pseudo-Elements</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    /* Decorative Custom Text Selection Pseudo-Element */
+    ::selection {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* Decorative Underline via ::after */
+    header h1 {
+      display: inline-block;
+      position: relative;
+      font-size: 2rem;
+      color: #1e3a8a;
+      padding-bottom: 0.5rem;
+    }
+
+    header h1::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      width: 60%;
+      height: 4px;
+      background-color: #2563eb;
+      border-radius: 2px;
+    }
+
+    /* =====================================================================
+       1. PSEUDO-ELEMENTS (::before, ::after, ::first-letter)
+       Inserts decorative & functional content without touching HTML
+       ===================================================================== */
+
+    /* Blockquote with decorative opening & closing quotation marks */
+    .featured-quote {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #1e40af;
+    }
+
+    .featured-quote::before {
+      content: "“ ";
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 0;
+    }
+
+    .featured-quote::after {
+      content: " ”";
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 0;
+    }
+
+    /* Drop-cap styling on intro paragraph using ::first-letter */
+    .intro-text {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .intro-text::first-letter {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      float: left;
+      line-height: 1;
+      margin-right: 0.5rem;
+    }
+
+    /* Functional Badge via ::after using data-badge HTML attribute */
+    .event-list {
+      list-style: none;
+      margin-bottom: 1.75rem;
+    }
+
+    .event-list li {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      border-radius: 8px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Functional checkmark icon inserted via ::before */
+    .event-list li::before {
+      content: "✦ ";
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    /* Functional status tag inserted via ::after from data-status attribute */
+    .event-list li[data-status]::after {
+      content: attr(data-status);
+      float: right;
+      background-color: #dcfce7;
+      color: #166534;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* =====================================================================
+       2. PSEUDO-CLASSES (:hover, :focus, :first-child, :last-child, :nth-child)
+       ===================================================================== */
+
+    /* Interactive hover & structural pseudo-classes on list items */
+    .event-list li:hover {
+      border-color: #2563eb;
+      transform: translateX(6px);
+    }
+
+    .event-list li:first-child {
+      border-left: 5px solid #1
